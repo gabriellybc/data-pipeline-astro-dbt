@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: "Dimensão de produtos (SCD Type 1 - sobrescreve versão anterior)"
+    meta:
+      owner: "data-team"
+      scd_type: "type_1"
+      grain: "Uma linha por produto (versão mais recente)"
+    columns:
+      - name: product_id
+        description: "Chave primária - ID do produto"
+        tests:
+          - unique
+          - not_null
+      
+      - name: product_name
+        description: "Nome do produto"
+        tests:
+          - not_null
+      
+      - name: product_description
+        description: "Descrição do produto"
+        tests:
+          - not_null
+      
+      - name: product_price
+        description: "Preço atual do produto"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: category_name
+        description: "Categoria do produto"
+        tests:
+          - not_null
+      
+      - name: image_url
+        description: "URL da imagem do produto"
+      
+      - name: rating_rate
+        description: "Avaliação média (0-5)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 5
+              inclusive: true
+      
+      - name: rating_count
+        description: "Número de avaliações"
+      
+      - name: price_range
+        description: "Faixa de preço (Baixo/Médio/Alto)"
+        tests:
+          - accepted_values:
+              values: ['Baixo', 'Médio', 'Alto', 'Não classificado']
+      
+      - name: popularity_level
+        description: "Nível de popularidade baseado em número de reviews"
+        tests:
+          - accepted_values:
+              values: ['Alta', 'Média', 'Baixa', 'Sem avaliações']
+      
+      - name: loaded_at
+        description: "Timestamp de carga dos dados"
+        tests:
+          - not_null

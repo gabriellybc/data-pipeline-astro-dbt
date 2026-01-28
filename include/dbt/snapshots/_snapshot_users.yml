@@ -1,0 +1,82 @@
+version: 2
+
+snapshots:
+  - name: snapshot_users
+    description: "Snapshot de usuários - rastreamento SCD Type 2 via dbt snapshots"
+    meta:
+      owner: "data-team"
+      strategy: "timestamp"
+      updated_at: "extracted_at"
+      unique_key: "user_id"
+      scd_type: "type_2_native"
+    columns:
+      - name: dbt_scd_id
+        description: "Surrogate key gerado automaticamente pelo dbt"
+        tests:
+          - unique
+          - not_null
+      
+      - name: dbt_valid_from
+        description: "Timestamp de início da validade (gerado pelo dbt)"
+        tests:
+          - not_null
+      
+      - name: dbt_valid_to
+        description: "Timestamp de fim da validade (NULL = versão atual)"
+      
+      - name: dbt_updated_at
+        description: "Timestamp da última atualização (extracted_at)"
+        tests:
+          - not_null
+      
+      - name: user_id
+        description: "ID natural do usuário (pode ter múltiplas versões)"
+        tests:
+          - not_null
+      
+      - name: first_name
+        description: "Primeiro nome (histórico)"
+      
+      - name: last_name
+        description: "Sobrenome (histórico)"
+      
+      - name: full_name
+        description: "Nome completo (histórico)"
+      
+      - name: username
+        description: "Username (histórico)"
+      
+      - name: email
+        description: "Email (histórico) - rastreado para SCD"
+        tests:
+          - not_null
+      
+      - name: email_validated
+        description: "Email validado (histórico)"
+      
+      - name: phone
+        description: "Telefone (histórico) - rastreado para SCD"
+      
+      - name: address_city
+        description: "Cidade (histórico) - rastreado para SCD"
+      
+      - name: address_street
+        description: "Rua (histórico)"
+      
+      - name: address_number
+        description: "Número (histórico)"
+      
+      - name: address_zipcode
+        description: "CEP (histórico)"
+      
+      - name: address_geolocation_lat
+        description: "Latitude (histórico)"
+      
+      - name: address_geolocation_long
+        description: "Longitude (histórico)"
+      
+      - name: address_completeness
+        description: "Status do endereço (histórico)"
+      
+      - name: extracted_at
+        description: "Timestamp original da extração"

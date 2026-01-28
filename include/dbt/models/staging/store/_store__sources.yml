@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: raw_store__carts
+      - name: raw_store__categories
+      - name: raw_store__products
+      - name: raw_store__users

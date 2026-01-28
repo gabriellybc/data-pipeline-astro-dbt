@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: fact_cart_items_snapshot
+    description: "Fato usando snapshots dbt para SCD Type 2 com point-in-time accuracy"
+    meta:
+      owner: "data-team"
+      grain: "Uma linha por produto em cada carrinho com versão histórica correta"
+      scd_type: "type_2_via_snapshots"
+    columns:
+      - name: product_scd_id
+        description: "FK para snapshot_products (dbt_scd_id)"
+        tests:
+          - not_null
+      
+      - name: user_scd_id
+        description: "FK para snapshot_users (dbt_scd_id)"
+        tests:
+          - not_null
+      
+      - name: date_key
+        description: "Data da transação"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      
+      - name: cart_id
+        description: "ID do carrinho"
+        tests:
+          - not_null
+      
+      - name: user_id
+        description: "ID natural do usuário"
+        tests:
+          - not_null
+      
+      - name: product_id
+        description: "ID natural do produto"
+        tests:
+          - not_null
+      
+      - name: quantity
+        description: "Quantidade do produto"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: unit_price
+        description: "Preço unitário (histórico correto)"
+        tests:
+          - not_null
+      
+      - name: line_total
+        description: "Valor total (quantity * unit_price)"
+        tests:
+          - not_null
+      
+      - name: product_rating
+        description: "Rating do produto (histórico)"
+      
+      - name: product_review_count
+        description: "Contagem de reviews (histórico)"
+      
+      - name: is_bulk_purchase
+        description: "Flag de compra em quantidade"
+        tests:
+          - accepted_values:
+              values: [0, 1]
+      
+      - name: is_premium_item
+        description: "Flag de item premium"
+        tests:
+          - accepted_values:
+              values: [0, 1]
+      
+      - name: transaction_timestamp
+        description: "Timestamp da transação"
+        tests:
+          - not_null
+      
+      - name: transaction_hour
+        description: "Hora da transação"
+      
+      - name: product_valid_from
+        description: "Início da validade da versão do produto (do snapshot)"
+      
+      - name: product_valid_to
+        description: "Fim da validade da versão do produto (do snapshot)"
+      
+      - name: user_valid_from
+        description: "Início da validade da versão do usuário (do snapshot)"
+      
+      - name: user_valid_to
+        description: "Fim da validade da versão do usuário (do snapshot)"
+      
+      - name: loaded_at
+        description: "Timestamp de carga"
+        tests:
+          - not_null

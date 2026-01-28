@@ -1,0 +1,15 @@
+store:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: postgres
+      password: postgres
+      port: 5432
+      dbname: postgres
+      schema: store
+      threads: 4
+      keepalives_idle: 0
+      connect_timeout: 300
+      retries: 1

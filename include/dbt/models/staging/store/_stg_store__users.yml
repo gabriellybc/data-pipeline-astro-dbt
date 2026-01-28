@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_store__users
+    description: "Camada staging de usuários - normaliza JSONB da tabela raw"
+    meta:
+      owner: "data-team"
+      source: "raw.raw_store__users"
+    columns:
+      - name: user_id
+        description: "ID único do usuário"
+        tests:
+          - unique
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: username
+        description: "Nome de usuário único"
+        tests:
+          - not_null
+          - unique
+      
+      - name: email
+        description: "Email do usuário (validado)"
+        tests:
+          - not_null
+          - unique
+      
+      - name: first_name
+        description: "Primeiro nome (capitalizado)"
+        tests:
+          - not_null
+      
+      - name: last_name
+        description: "Sobrenome (capitalizado)"
+        tests:
+          - not_null
+      
+      - name: phone
+        description: "Telefone do usuário"
+      
+      - name: address_street
+        description: "Nome da rua (capitalizado)"
+      
+      - name: address_number
+        description: "Número do endereço"
+      
+      - name: address_city
+        description: "Cidade (capitalizada)"
+      
+      - name: address_zipcode
+        description: "CEP/Código postal"
+      
+      - name: address_geolocation_lat
+        description: "Latitude do endereço"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -90
+              max_value: 90
+              inclusive: true
+      
+      - name: address_geolocation_long
+        description: "Longitude do endereço"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -180
+              max_value: 180
+              inclusive: true
+      
+      - name: version
+        description: "Versão do registro na API"
+      
+      - name: extracted_at
+        description: "Timestamp da extração dos dados"
+        tests:
+          - not_null

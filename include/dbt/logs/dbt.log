@@ -1,0 +1,157 @@
+[0m23:23:24.437101 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2779472570>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2779de2540>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2779de2b10>]}
+
+
+============================== 23:23:24.443529 | b6605980-baf4-4edb-99a8-d109afa0eb96 ==============================
+[0m23:23:24.443529 [info ] [MainThread]: Running with dbt=1.11.2
+[0m23:23:24.444750 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'indirect_selection': 'eager', 'introspect': 'True', 'version_check': 'True', 'log_path': '/home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt/logs', 'no_print': 'None', 'debug': 'False', 'printer_width': '80', 'invocation_command': 'dbt run', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'log_cache_events': 'False', 'static_parser': 'True', 'target_path': 'None', 'use_experimental_parser': 'False', 'log_format': 'default', 'empty': 'False', 'profiles_dir': '/home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt', 'quiet': 'False', 'partial_parse': 'True', 'warn_error': 'None', 'write_json': 'True'}
+[0m23:23:24.785982 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'b6605980-baf4-4edb-99a8-d109afa0eb96', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2777f57350>]}
+[0m23:23:24.946554 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'b6605980-baf4-4edb-99a8-d109afa0eb96', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f277b1893a0>]}
+[0m23:23:24.948555 [info ] [MainThread]: Registered adapter: postgres=1.10.0
+[0m23:23:25.141441 [error] [MainThread]: Encountered an error:
+Compilation Error
+  dbt found 4 package(s) specified in packages.yml, but only 0 package(s) installed in dbt_packages. Run "dbt deps" to install package dependencies.
+[0m23:23:25.144854 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.8285712, "process_in_blocks": "3016", "process_kernel_time": 0.323109, "process_mem_max_rss": "108636", "process_out_blocks": "16", "process_user_time": 3.397544}
+[0m23:23:25.145900 [debug] [MainThread]: Command `dbt run` failed at 23:23:25.145624 after 0.83 seconds
+[0m23:23:25.147107 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f27796bea80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2778fa8260>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2777f72f90>]}
+[0m23:23:25.147942 [debug] [MainThread]: Flushing usage events
+[0m23:23:25.938047 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:23:38.872220 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f105791d760>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1058de6600>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1057599bb0>]}
+
+
+============================== 23:23:38.878526 | 96381d3b-630b-483f-9bdc-02c18b3a7f19 ==============================
+[0m23:23:38.878526 [info ] [MainThread]: Running with dbt=1.11.2
+[0m23:23:38.879753 [debug] [MainThread]: running dbt with arguments {'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'use_colors': 'True', 'static_parser': 'True', 'cache_selected_only': 'False', 'printer_width': '80', 'quiet': 'False', 'send_anonymous_usage_stats': 'True', 'version_check': 'True', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'warn_error': 'None', 'target_path': 'None', 'debug': 'False', 'invocation_command': 'dbt deps', 'profiles_dir': '/home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt', 'write_json': 'True', 'fail_fast': 'False', 'no_print': 'None', 'partial_parse': 'True', 'empty': 'None', 'log_format': 'default', 'log_path': '/home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt/logs'}
+[0m23:23:39.238933 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '96381d3b-630b-483f-9bdc-02c18b3a7f19', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1057027a70>]}
+[0m23:23:39.268071 [debug] [MainThread]: Set downloads directory='/tmp/dbt-downloads-lvs7r37c'
+[0m23:23:39.269330 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m23:23:39.465552 [debug] [MainThread]: Response from registry index: GET https://hub.getdbt.com/api/v1/index.json 200
+[0m23:23:39.469016 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/dbt-labs/dbt_utils.json
+[0m23:23:39.632299 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/dbt-labs/dbt_utils.json 200
+[0m23:23:39.648908 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/metaplane/dbt_expectations.json
+[0m23:23:39.811682 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/metaplane/dbt_expectations.json 200
+[0m23:23:39.820481 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/dbt-labs/audit_helper.json
+[0m23:23:39.991733 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/dbt-labs/audit_helper.json 200
+[0m23:23:39.998008 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/dbt-labs/codegen.json
+[0m23:23:40.160870 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/dbt-labs/codegen.json 200
+[0m23:23:40.169635 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/godatadriven/dbt_date.json
+[0m23:23:40.333898 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/godatadriven/dbt_date.json 200
+[0m23:23:40.392514 [info ] [MainThread]: Updating lock file in file path: /home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt/package-lock.yml
+[0m23:23:40.409702 [debug] [MainThread]: Set downloads directory='/tmp/dbt-downloads-ova1ndz9'
+[0m23:23:40.436494 [info ] [MainThread]: Installing dbt-labs/dbt_utils
+[0m23:23:41.347192 [info ] [MainThread]: Installed from version 1.3.3
+[0m23:23:41.348113 [info ] [MainThread]: Up to date!
+[0m23:23:41.348937 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'package', 'label': '96381d3b-630b-483f-9bdc-02c18b3a7f19', 'property_': 'install', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f105703a570>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f105719fe00>]}
+[0m23:23:41.350108 [info ] [MainThread]: Installing metaplane/dbt_expectations
+[0m23:23:42.939697 [info ] [MainThread]: Installed from version 0.10.10
+[0m23:23:42.940736 [info ] [MainThread]: Up to date!
+[0m23:23:42.941986 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'package', 'label': '96381d3b-630b-483f-9bdc-02c18b3a7f19', 'property_': 'install', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056d873b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056d877a0>]}
+[0m23:23:42.943016 [info ] [MainThread]: Installing dbt-labs/audit_helper
+[0m23:23:43.337797 [info ] [MainThread]: Installed from version 0.12.2
+[0m23:23:43.338858 [info ] [MainThread]: Up to date!
+[0m23:23:43.339698 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'package', 'label': '96381d3b-630b-483f-9bdc-02c18b3a7f19', 'property_': 'install', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056e4a5a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056e4a600>]}
+[0m23:23:43.340431 [info ] [MainThread]: Installing dbt-labs/codegen
+[0m23:23:43.706218 [info ] [MainThread]: Installed from version 0.14.0
+[0m23:23:43.707159 [info ] [MainThread]: Up to date!
+[0m23:23:43.708161 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'package', 'label': '96381d3b-630b-483f-9bdc-02c18b3a7f19', 'property_': 'install', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056f1d460>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056f1c950>]}
+[0m23:23:43.708966 [info ] [MainThread]: Installing godatadriven/dbt_date
+[0m23:23:44.108352 [info ] [MainThread]: Installed from version 0.17.1
+[0m23:23:44.109309 [info ] [MainThread]: Up to date!
+[0m23:23:44.110128 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'package', 'label': '96381d3b-630b-483f-9bdc-02c18b3a7f19', 'property_': 'install', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056e4a450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1056e4a4b0>]}
+[0m23:23:44.114582 [debug] [MainThread]: Resource report: {"command_name": "deps", "command_success": true, "command_wall_clock_time": 5.373078, "process_in_blocks": "0", "process_kernel_time": 0.557692, "process_mem_max_rss": "111840", "process_out_blocks": "25528", "process_user_time": 4.033973}
+[0m23:23:44.115507 [debug] [MainThread]: Command `dbt deps` succeeded at 23:23:44.115311 after 5.37 seconds
+[0m23:23:44.116331 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f105759a750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f1057a71a30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f105719fe00>]}
+[0m23:23:44.117476 [debug] [MainThread]: Flushing usage events
+[0m23:23:44.809839 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:27:26.526773 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d2367230>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d2b812b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d2b9d1f0>]}
+
+
+============================== 23:27:26.543634 | 41fe20b4-71b5-4e38-8050-c4307f87d90b ==============================
+[0m23:27:26.543634 [info ] [MainThread]: Running with dbt=1.11.2
+[0m23:27:26.545321 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'introspect': 'True', 'indirect_selection': 'eager', 'fail_fast': 'False', 'log_format': 'default', 'printer_width': '80', 'warn_error': 'None', 'log_cache_events': 'False', 'version_check': 'True', 'static_parser': 'True', 'debug': 'False', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'log_path': '/home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt/logs', 'profiles_dir': '/home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt', 'empty': 'False', 'use_experimental_parser': 'False', 'cache_selected_only': 'False', 'quiet': 'False', 'invocation_command': 'dbt run', 'target_path': 'None', 'partial_parse': 'True'}
+[0m23:27:27.015459 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d491f770>]}
+[0m23:27:27.174092 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d2635610>]}
+[0m23:27:27.175907 [info ] [MainThread]: Registered adapter: postgres=1.10.0
+[0m23:27:27.457544 [debug] [MainThread]: checksum: 3d40d8bbe1bef07db1c24822f2dbfff8bc07f2a48ed4fe2658a40653aec0b54b, vars: {}, profile: , target: , version: 1.11.2
+[0m23:27:27.459518 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m23:27:27.460485 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d0b8c290>]}
+[0m23:27:32.336886 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `dbt_utils.accepted_range` defined on
+'stg_store__products' in package 'store'
+(models/staging/store/_stg_store__products.yml). Arguments to generic tests
+should be nested under the `arguments` property.
+[0m23:27:32.338136 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46cdd7ee70>]}
+[0m23:27:33.713637 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.store.snapshots
+[0m23:27:33.741977 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46cf77cda0>]}
+[0m23:27:34.051358 [debug] [MainThread]: Wrote artifact WritableManifest to /home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt/target/manifest.json
+[0m23:27:34.055853 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/gabriellybc/proj/p2/data-pipeline-astro-dbt/include/dbt/target/semantic_manifest.json
+[0m23:27:34.102274 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d0b67b90>]}
+[0m23:27:34.104036 [info ] [MainThread]: Found 10 models, 2 snapshots, 133 data tests, 4 sources, 935 macros
+[0m23:27:34.105355 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '41fe20b4-71b5-4e38-8050-c4307f87d90b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46cdde2270>]}
+[0m23:27:34.115405 [info ] [MainThread]: 
+[0m23:27:34.116651 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m23:27:34.117434 [info ] [MainThread]: 
+[0m23:27:34.118591 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m23:27:34.132342 [debug] [ThreadPool]: Acquiring new postgres connection 'list_postgres'
+[0m23:27:34.134066 [debug] [ThreadPool]: Acquiring new postgres connection 'list_postgres'
+[0m23:27:34.197561 [debug] [ThreadPool]: Using postgres connection "list_postgres"
+[0m23:27:34.198728 [debug] [ThreadPool]: Using postgres connection "list_postgres"
+[0m23:27:34.199864 [debug] [ThreadPool]: On list_postgres: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "store", "target_name": "dev", "connection_name": "list_postgres"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m23:27:34.201047 [debug] [ThreadPool]: On list_postgres: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "store", "target_name": "dev", "connection_name": "list_postgres"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m23:27:34.201932 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:27:34.202827 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:27:44.219433 [debug] [ThreadPool]: Postgres adapter: Got a retryable error when attempting to open a postgres connection.
+1 attempts remaining. Retrying in 0 seconds.
+Error:
+could not translate host name "postgres" to address: Temporary failure in name resolution
+
+[0m23:27:44.220664 [debug] [ThreadPool]: Postgres adapter: Got a retryable error when attempting to open a postgres connection.
+1 attempts remaining. Retrying in 0 seconds.
+Error:
+could not translate host name "postgres" to address: Temporary failure in name resolution
+
+[0m23:27:52.046037 [debug] [ThreadPool]: Postgres adapter: Error running SQL: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "store", "target_name": "dev", "connection_name": "list_postgres"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m23:27:52.046957 [debug] [ThreadPool]: Postgres adapter: Rolling back transaction.
+[0m23:27:52.047939 [debug] [ThreadPool]: Postgres adapter: Error running SQL: macro list_schemas
+[0m23:27:52.048805 [debug] [ThreadPool]: Postgres adapter: Error running SQL: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "store", "target_name": "dev", "connection_name": "list_postgres"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m23:27:52.049549 [debug] [ThreadPool]: Postgres adapter: Rolling back transaction.
+[0m23:27:52.050383 [debug] [ThreadPool]: Postgres adapter: Rolling back transaction.
+[0m23:27:52.051241 [debug] [ThreadPool]: On list_postgres: No close available on handle
+[0m23:27:52.052157 [debug] [ThreadPool]: Postgres adapter: Error running SQL: macro list_schemas
+[0m23:27:52.053957 [debug] [ThreadPool]: Postgres adapter: Rolling back transaction.
+[0m23:27:52.055030 [debug] [ThreadPool]: On list_postgres: No close available on handle
+[0m23:27:52.056477 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m23:27:52.057141 [debug] [MainThread]: Connection 'list_postgres' was properly closed.
+[0m23:27:52.057753 [debug] [MainThread]: Connection 'list_postgres' was properly closed.
+[0m23:27:52.058567 [info ] [MainThread]: 
+[0m23:27:52.059444 [info ] [MainThread]: Finished running  in 0 hours 0 minutes and 17.94 seconds (17.94s).
+[0m23:27:52.060727 [error] [MainThread]: Encountered an error:
+Database Error
+  could not translate host name "postgres" to address: Temporary failure in name resolution
+  
+[0m23:27:52.062103 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 43 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m23:27:52.064497 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 27.909012, "process_in_blocks": "88", "process_kernel_time": 1.383432, "process_mem_max_rss": "128212", "process_out_blocks": "5864", "process_user_time": 9.74902}
+[0m23:27:52.065424 [debug] [MainThread]: Command `dbt run` failed at 23:27:52.065226 after 27.91 seconds
+[0m23:27:52.066244 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46d2056c00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46cf76e570>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f46cdd09340>]}
+[0m23:27:52.067213 [debug] [MainThread]: Flushing usage events
+[0m23:27:52.803485 [debug] [MainThread]: An error was encountered while trying to flush usage events

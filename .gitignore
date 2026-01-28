@@ -1,0 +1,10 @@
+.git
+.DS_Store
+__pycache__/
+astro
+.venv
+env
+airflow-webserver.pid
+webserver_config.py
+airflow.cfg
+airflow.db

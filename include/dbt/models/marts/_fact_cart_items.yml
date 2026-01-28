@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: fact_cart_items
+    description: "Fato de itens de carrinho - grain atômico"
+    meta:
+      owner: "data-team"
+      grain: "Uma linha por produto em cada carrinho"
+    columns:
+      - name: cart_id
+        description: "ID do carrinho"
+        tests:
+          - not_null
+      
+      - name: user_id
+        description: "FK para dim_users"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_users')
+              field: user_id
+      
+      - name: product_id
+        description: "FK para dim_products"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      
+      - name: date_key
+        description: "FK para dim_date"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      
+      - name: quantity
+        description: "Quantidade do produto (métrica aditiva)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: unit_price
+        description: "Preço unitário (métrica aditiva)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: line_total
+        description: "Valor total da linha (quantity * unit_price)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: product_rating
+        description: "Rating do produto (métrica semi-aditiva)"
+      
+      - name: product_review_count
+        description: "Contagem de reviews (métrica semi-aditiva)"
+      
+      - name: is_bulk_purchase
+        description: "Flag binário: 1 se quantity > 1"
+        tests:
+          - accepted_values:
+              values: [0, 1]
+      
+      - name: is_premium_item
+        description: "Flag binário: 1 se preço > 200"
+        tests:
+          - accepted_values:
+              values: [0, 1]
+      
+      - name: transaction_timestamp
+        description: "Timestamp da transação (atributo degenerado)"
+        tests:
+          - not_null
+      
+      - name: transaction_hour
+        description: "Hora da transação (0-23)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 23
+              inclusive: true
+      
+      - name: loaded_at
+        description: "Timestamp de carga dos dados"
+        tests:
+          - not_null

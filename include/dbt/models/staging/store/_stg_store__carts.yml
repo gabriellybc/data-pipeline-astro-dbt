@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_store__carts
+    description: "Camada staging de carrinhos - normaliza JSONB e desnormaliza produtos por linha"
+    meta:
+      owner: "data-team"
+      source: "raw.raw_store__carts"
+      grain: "Uma linha por produto em cada carrinho"
+    columns:
+      - name: cart_id
+        description: "ID do carrinho"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: user_id
+        description: "ID do usuário dono do carrinho"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: cart_date
+        description: "Data e hora da criação do carrinho"
+        tests:
+          - not_null
+      
+      - name: product_id
+        description: "ID do produto no carrinho"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: quantity
+        description: "Quantidade do produto no carrinho"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 100
+      
+      - name: version
+        description: "Versão do registro na API"
+      
+      - name: extracted_at
+        description: "Timestamp da extração dos dados"
+        tests:
+          - not_null

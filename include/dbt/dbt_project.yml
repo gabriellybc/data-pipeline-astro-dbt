@@ -1,0 +1,37 @@
+name: 'store'
+version: '1.0.0'
+config-version: 2
+
+profile: 'store'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  +persist_docs:
+    relation: true
+    columns: true
+  store:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+      +docs:
+        node_color: "#A52A2A"
+    snapshots:
+      +materialized: table
+      +schema: snapshots
+      +docs:
+        node_color: "#6A5ACD"
+    

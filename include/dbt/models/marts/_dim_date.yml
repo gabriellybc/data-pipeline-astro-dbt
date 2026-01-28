@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Dimensão calendário com atributos temporais para análise"
+    meta:
+      owner: "data-team"
+      grain: "Uma linha por data (2019-2030)"
+    columns:
+      - name: date_key
+        description: "Chave primária da dimensão data"
+        tests:
+          - unique
+          - not_null
+      
+      - name: year
+        description: "Ano (YYYY)"
+        tests:
+          - not_null
+      
+      - name: quarter
+        description: "Trimestre (1-4)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4]
+      
+      - name: month
+        description: "Mês (1-12)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 12
+              inclusive: true
+      
+      - name: day
+        description: "Dia do mês (1-31)"
+        tests:
+          - not_null
+      
+      - name: week_of_year
+        description: "Semana do ano (1-53)"
+      
+      - name: day_of_week
+        description: "Dia da semana (0=domingo, 6=sábado)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 6
+              inclusive: true
+      
+      - name: day_of_year
+        description: "Dia do ano (1-366)"
+      
+      - name: month_name
+        description: "Nome completo do mês"
+      
+      - name: month_name_short
+        description: "Nome abreviado do mês"
+      
+      - name: day_of_week_name
+        description: "Nome do dia da semana em PT-BR"
+      
+      - name: day_of_week_short
+        description: "Nome abreviado do dia da semana"
+      
+      - name: year_month
+        description: "Formato YYYY-MM"
+      
+      - name: year_quarter
+        description: "Formato YYYY-Q"
+      
+      - name: is_weekend
+        description: "Flag indicando se é fim de semana"
+        tests:
+          - accepted_values:
+              values: [true, false]
+      
+      - name: is_month_start
+        description: "Flag indicando se é primeiro dia do mês"
+      
+      - name: is_month_end
+        description: "Flag indicando se é último dia do mês"
+      
+      - name: first_day_of_month
+        description: "Primeiro dia do mês"
+      
+      - name: last_day_of_month
+        description: "Último dia do mês"

@@ -1,0 +1,9 @@
+astro
+.git
+.env
+env
+airflow_settings.yaml
+logs/
+.venv
+airflow.db
+airflow.cfg

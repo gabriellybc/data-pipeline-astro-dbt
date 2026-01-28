@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Dimensão de usuários (SCD Type 1 - sobrescreve versão anterior)"
+    meta:
+      owner: "data-team"
+      scd_type: "type_1"
+      grain: "Uma linha por usuário (versão mais recente)"
+    columns:
+      - name: user_id
+        description: "Chave primária - ID do usuário"
+        tests:
+          - unique
+          - not_null
+      
+      - name: first_name
+        description: "Primeiro nome"
+        tests:
+          - not_null
+      
+      - name: last_name
+        description: "Sobrenome"
+        tests:
+          - not_null
+      
+      - name: full_name
+        description: "Nome completo (primeiro + último)"
+        tests:
+          - not_null
+      
+      - name: username
+        description: "Nome de usuário"
+        tests:
+          - not_null
+          - unique
+      
+      - name: email
+        description: "Email do usuário (validado)"
+        tests:
+          - not_null
+          - unique
+      
+      - name: email_validated
+        description: "Email após validação (pode ser NULL se inválido)"
+      
+      - name: phone
+        description: "Telefone do usuário"
+      
+      - name: address_city
+        description: "Cidade"
+      
+      - name: address_street
+        description: "Rua"
+      
+      - name: address_number
+        description: "Número do endereço"
+      
+      - name: address_zipcode
+        description: "CEP"
+      
+      - name: address_geolocation_lat
+        description: "Latitude"
+      
+      - name: address_geolocation_long
+        description: "Longitude"
+      
+      - name: address_completeness
+        description: "Status de completude do endereço"
+        tests:
+          - accepted_values:
+              values: ['Completo', 'Incompleto']
+      
+      - name: loaded_at
+        description: "Timestamp de carga dos dados"
+        tests:
+          - not_null

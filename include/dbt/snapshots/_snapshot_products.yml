@@ -1,0 +1,71 @@
+version: 2
+
+snapshots:
+  - name: snapshot_products
+    description: "Snapshot de produtos - rastreamento SCD Type 2 via dbt snapshots"
+    meta:
+      owner: "data-team"
+      strategy: "timestamp"
+      updated_at: "extracted_at"
+      unique_key: "product_id"
+      scd_type: "type_2_native"
+    columns:
+      - name: dbt_scd_id
+        description: "Surrogate key gerado automaticamente pelo dbt"
+        tests:
+          - unique
+          - not_null
+      
+      - name: dbt_valid_from
+        description: "Timestamp de início da validade (gerado pelo dbt)"
+        tests:
+          - not_null
+      
+      - name: dbt_valid_to
+        description: "Timestamp de fim da validade (NULL = versão atual)"
+      
+      - name: dbt_updated_at
+        description: "Timestamp da última atualização (extracted_at)"
+        tests:
+          - not_null
+      
+      - name: product_id
+        description: "ID natural do produto (pode ter múltiplas versões)"
+        tests:
+          - not_null
+      
+      - name: product_name
+        description: "Nome do produto (histórico)"
+        tests:
+          - not_null
+      
+      - name: product_description
+        description: "Descrição do produto (histórico)"
+      
+      - name: product_price
+        description: "Preço do produto (histórico) - rastreado para SCD"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: category_name
+        description: "Categoria do produto (histórico)"
+      
+      - name: image_url
+        description: "URL da imagem"
+      
+      - name: rating_rate
+        description: "Rating do produto (histórico) - rastreado para SCD"
+      
+      - name: rating_count
+        description: "Contagem de reviews (histórico)"
+      
+      - name: price_range
+        description: "Faixa de preço (histórico)"
+      
+      - name: popularity_level
+        description: "Nível de popularidade (histórico)"
+      
+      - name: extracted_at
+        description: "Timestamp original da extração"

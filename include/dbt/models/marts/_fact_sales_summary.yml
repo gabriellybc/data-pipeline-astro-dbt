@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: fact_sales_summary
+    description: "Fato agregado de vendas por data, usuário e produto"
+    meta:
+      owner: "data-team"
+      grain: "Uma linha por combinação de date_key + user_id + product_id"
+    columns:
+      - name: date_key
+        description: "Data da venda"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      
+      - name: user_id
+        description: "ID do usuário"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_users')
+              field: user_id
+      
+      - name: product_id
+        description: "ID do produto"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      
+      - name: total_carts
+        description: "Total de carrinhos distintos"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: total_quantity
+        description: "Quantidade total vendida"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: total_revenue
+        description: "Receita total"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: avg_unit_price
+        description: "Preço médio unitário"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: bulk_purchase_count
+        description: "Contagem de compras em quantidade"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: premium_item_count
+        description: "Contagem de itens premium"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: first_purchase
+        description: "Timestamp da primeira compra"
+      
+      - name: last_purchase
+        description: "Timestamp da última compra"
+      
+      - name: loaded_at
+        description: "Timestamp de carga dos dados"
+        tests:
+          - not_null

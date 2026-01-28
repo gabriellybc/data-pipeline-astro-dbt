@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_store__products
+    description: "Camada staging de produtos - normaliza JSONB da tabela raw"
+    meta:
+      owner: "data-team"
+      source: "raw.raw_store__products"
+    columns:
+      - name: product_id
+        description: "ID único do produto"
+        tests:
+          - unique
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+      
+      - name: title
+        description: "Nome do produto (capitalizado)"
+        tests:
+          - not_null
+      
+      - name: description
+        description: "Descrição detalhada do produto"
+        tests:
+          - not_null
+      
+      - name: price
+        description: "Preço do produto em USD"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10000
+      
+      - name: category
+        description: "Categoria do produto (capitalizada)"
+        tests:
+          - not_null
+      
+      - name: image_url
+        description: "URL da imagem do produto"
+      
+      - name: rating_rate
+        description: "Avaliação média do produto (0-5)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 5
+              inclusive: true
+      
+      - name: rating_count
+        description: "Número de avaliações do produto"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: extracted_at
+        description: "Timestamp da extração dos dados"
+        tests:
+          - not_null
